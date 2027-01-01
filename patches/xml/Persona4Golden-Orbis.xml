@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA33874</ID>
+    </TitleID>
+    <Metadata Title="Persona 4 Golden"
+              Name="Motion Blur Off"
+              Note="Turns off the motion blur in the field. Every area has its own blur switch, and this makes the game always treat it as off."
+              Author="Hobbergib"
+              PatchVer="1.0"
+              AppVer="01.01"
+              AppElf="eboot.bin">
+        <PatchList>
+            <!-- area load, skip hiding the blur if the area has it on: jne -> nop ; nop -->
+            <Line Type="bytes" Address="0x0065f36f" Value="9090"/>
+            <!-- environment change inside an area, same check: jne -> nop ; nop -->
+            <Line Type="bytes" Address="0x0065f6e0" Value="9090"/>
+        </PatchList>
+    </Metadata>
+</Patch>
